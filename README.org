@@ -1,77 +1,77 @@
 
-# Dependency Install
+### Dependency Install for Windows
 
 
 ## Step 1: Install uv
 
-```bash
+#+begin_src sh
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
+#+end_src
 
 ## Step 2: Check uv works
 
-```bash
+#+begin_src sh
 uv --version
-```
+#+end_src
 
 ## Step 3: Go to the project folder
 
-```bash
+#+begin_src sh
 cd "C:\Users\HP\Desktop\Aalen Uni Projects\SpaceNet"
-```
+#+end_src
 
 ## Step 4: Install Python and all dependencies
 
-```bash
+#+begin_src sh
 uv sync --all-packages
-```
+#+end_src
 
 ## Step 5: Check the install
 
-```bash
+#+begin_src sh
 uv run python -c "import tensorflow as tf, SpaceNet; print('OK', tf.__version__)"
-```
+#+end_src
 
 # Data Generations
 
 ## Go to <b>SpaceNet</b> folder
 
-```bash
+#+begin_src sh
 cd "C:\Users\HP\Desktop\Aalen Uni Projects\SpaceNet"
-```
+#+end_src
 
 ## Small test Data Generations
 
-```bash
+#+begin_src sh
 uv run python -m SpaceNet.Datasets.doa 1000 
-```  
+#+end_src  
 
-```bash          
+#+begin_src sh          
 uv run python -m SpaceNet.Datasets.delay_doppler 1000
-```
+#+end_src
 
 ## Full 100,000 Data
 
-```bash
+#+begin_src sh
 uv run python -m SpaceNet.Datasets.doa                  
-```
+#+end_src
 
-```bash
+#+begin_src sh
 uv run python -m SpaceNet.Datasets.delay_doppler
-```
+#+end_src
 
 # Plot the Generate Data
-```bash
+#+begin_src sh
 uv run python GenerateDataPlot/doa_plot.py
-```
+#+end_src
 
-```bash
+#+begin_src sh
 uv run python GenerateDataPlot/doa_plot.py 25         # example 25
-```
+#+end_src
 
-```bash
+#+begin_src sh
 uv run python GenerateDataPlot/delay_doppler_plot.py
-```
+#+end_src
 
 
 
