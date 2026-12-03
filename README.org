@@ -1,3 +1,81 @@
+# Dependency Install
+
+## Step 1: Install uv
+```bash
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+## Step 2: Check uv works
+```bash
+uv --version
+```
+
+## Step 3: Go to the project folder
+```bash
+cd "C:\Users\HP\Desktop\Aalen Uni Projects\SpaceNet"
+```
+
+## Step 4: Install Python and all dependencies
+```bash
+uv sync --all-packages
+```
+
+## Step 5: Check the install
+```bash
+uv run python -c "import tensorflow as tf, SpaceNet; print('OK', tf.__version__)"
+```
+
+# Data Generations
+
+## Go to <b>SpaceNet</b> folder
+```bash
+cd "C:\Users\HP\Desktop\Aalen Uni Projects\SpaceNet"
+```
+
+## Small test Data Generations
+```bash
+uv run python -m SpaceNet.Datasets.doa 1000 
+```  
+```bash          
+uv run python -m SpaceNet.Datasets.delay_doppler 1000
+```
+
+## Full 100,000 Data
+
+```bash
+uv run python -m SpaceNet.Datasets.doa                  
+```
+
+```bash
+uv run python -m SpaceNet.Datasets.delay_doppler
+```
+
+# Plot the Generate Data
+```bash
+uv run python GenerateDataPlot/doa_plot.py
+```
+
+```bash
+uv run python GenerateDataPlot/doa_plot.py 25         # example 25
+```
+
+```bash
+uv run python GenerateDataPlot/delay_doppler_plot.py
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 This project uses /uv/ as package and dependency manager.  To get
 startet the easiest way is to get /uv/ and put
 
