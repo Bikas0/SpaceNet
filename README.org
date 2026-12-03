@@ -34,7 +34,7 @@ uv run python -c "import tensorflow as tf, SpaceNet; print('OK', tf.__version__)
 
 # Data Generations
 
-## Go to <b>SpaceNet</b> folder
+## Go to SpaceNet folder
 
 #+begin_src sh
 cd "C:\Users\HP\Desktop\Aalen Uni Projects\SpaceNet"
